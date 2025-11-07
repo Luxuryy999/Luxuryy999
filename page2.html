@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toyota Supra MKIV – Légende Automobile</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0b0b0b;
+      color: #e6e6e6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 80px;
+      z-index: 1000;
+      transition: background 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(10, 10, 10, 0.95);
+    }
+
+    .logo img {
+      height: 55px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.05);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 45px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background: #720f0f;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #720f0f;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      filter: brightness(55%) contrast(110%);
+    }
+
+    .hero img.active {
+      opacity: 1;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fff;
+      z-index: 10;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      text-transform: uppercase;
+      color: #720f0f;
+      letter-spacing: 2px;
+      animation: glow 2.5s infinite alternate ease-in-out;
+    }
+
+    
+
+    .hero-text p {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      color: #d9d9d9;
+    }
+
+    
+    section {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 50px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(6px);
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section h2 {
+      text-align: center;
+      color: #720f0f;
+      font-size: 2rem;
+      margin-bottom: 25px;
+    }
+
+    section p {
+      font-size: 18px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    section b {
+      color: #720f0f;
+    }
+
+    
+    .video-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 50px;
+    }
+
+    video {
+      width: 50%;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    video:hover {
+  transform: scale(1.03);
+  box-shadow: none;
+    }
+
+   
+    footer {
+      background: rgba(15, 15, 15, 0.9);
+      text-align: center;
+      padding: 25px;
+      font-size: 15px;
+      color: #bbb;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 60px;
+    }
+
+    
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        padding: 15px 30px;
+      }
+
+      nav ul {
+        gap: 20px;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      section {
+        margin: 40px 20px;
+        padding: 30px;
+      }
+
+      video {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header id="navbar">
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo Toyota">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#popularisation">Popularisation</a></li>
+        <li><a href="#histoire">Histoire</a></li>
+        <li><a href="#video">Vidéo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <div class="hero">
+    <img src="img/moteur.jpeg" class="active" alt="Moteur 2JZ-GTE">
+    <img src="img/img2.jpeg" alt="Toyota Supra MKIV">
+    <img src="img/img3.jpeg" alt="Supra sur circuit">
+
+    <div class="hero-text">
+      <h1>Toyota Supra MKIV</h1>
+      <p>Une légende née de la performance et du style</p>
+    </div>
+  </div>
+
+  
+  <section id="popularisation">
+    <h2>Comment la Supra s’est-elle popularisée ?</h2>
+    <p>
+      <b>La Toyota Supra MK4</b> (A80), produite entre 1993 et 2002, est devenue une icône de l’automobile japonaise. 
+      À sa sortie, elle était déjà performante, mais c’est la combinaison de trois éléments qui l’a rendue mythique :
+      son moteur, sa présence culturelle et son design.
+      <br><br>
+      <b>1. Le moteur 2JZ-GTE</b><br>
+      Le cœur de la Supra MK4, un 6 cylindres en ligne biturbo de 3.0L, est une œuvre d’art mécanique.
+      Capable de supporter plus de 1000 chevaux, il est devenu une légende dans le monde du tuning pour sa robustesse et sa souplesse.
+      <br><br>
+      <b>2. Fast & Furious</b><br>
+      L’apparition de la Supra orange dans le film culte de 2001 a marqué toute une génération.
+      Ce moment a propulsé la Supra sur la scène mondiale, la rendant synonyme de liberté, de puissance et de culture automobile.
+      <br><br>
+      <b>3. Un design intemporel</b><br>
+      Avec ses courbes fluides, son aileron emblématique et son allure musclée, la Supra MK4 incarne la sportivité pure. 
+      Son style fascine toujours les amateurs de voitures, trente ans après sa sortie.
+    </p>
+  </section>
+
+ 
+  <section id="histoire">
+    <h2>L’Héritage d’une Légende</h2>
+    <p>
+      L’histoire de la Supra MK4 dépasse la simple performance : c’est une célébration de l’ingénierie japonaise.
+      Conçue à une époque où Toyota voulait rivaliser avec les sportives européennes, 
+      la MK4 est devenue un symbole de précision et de durabilité.
+      <br><br>
+      Aujourd’hui encore, elle inspire les nouvelles générations d’ingénieurs et de passionnés, 
+      incarnant l’esprit de la perfection mécanique et du plaisir de conduire.
+    </p>
+  </section>
+
+  
+  <section id="video">
+    <h2>La Supra en Action</h2>
+    <div class="video-container">
+      <video controls>
+        <source src="video/video2.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+    </div>
+  </section>
+
+  
+  <footer>
+    © 2025 Supra MKIV Tribute | Design professionnel par PassionAuto
+  </footer>
+
+
+  <script>
+   
+    const images = document.querySelectorAll('.hero img');
+    let index = 0;
+    function nextImage() {
+      images[index].classList.remove('active');
+      index = (index + 1) % images.length;
+      images[index].classList.add('active');
+    }
+    setInterval(nextImage, 6000);
+
+    
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+   
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeUp 1s forwards';
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'évolution de la M3 G80</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(270deg, #0a0a0a, #0f1a24, #001f33, #0a0a0a);
+      background-size: 600% 600%;
+      animation: gradientShift 20s ease infinite;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: linear-gradient(90deg, #0073e6, #00b4db);
+      text-align: center;
+      padding: 50px 20px;
+      box-shadow: 0 0 25px rgba(0, 184, 255, 0.5);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    header p {
+      font-weight: 300;
+      font-size: 1.1rem;
+      color: #f0f8ff;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section h2 {
+      color: #00b4db;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      border-left: 4px solid #00b8ff;
+      padding-left: 10px;
+      text-transform: uppercase;
+    }
+
+    .section p {
+      font-size: 1rem;
+      text-align: justify;
+      color: #e5f6ff;
+    }
+
+    /* --- STYLE DES IMAGES AVEC BANDE BLEUE --- */
+    .image-container {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .image-container img {
+      width: 100%;
+      max-width: 850px;
+      border-radius: 15px;
+      border: 6px solid #00b8ff;           /* bande bleue autour de l’image */
+      box-shadow: 0 0 35px rgba(0, 184, 255, 0.5);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .image-container img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 60px rgba(0, 184, 255, 0.8);
+    }
+
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9rem;
+      color: #99ccff;
+      box-shadow: 0 -2px 20px rgba(0, 184, 255, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .image-container img {
+        border-width: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>L'évolution de la BMW M3 G80</h1>
+    <p>De la berline sportive controversée à l’icône moderne de la performance</p>
+  </header>
+
+  <div class="container">
+
+    <div class="section">
+      <h2>Introduction</h2>
+      <p>
+        La BMW M3 G80, dévoilée en 2020, marque une rupture majeure dans l’histoire de la mythique M3.
+        Avec son design audacieux, son châssis affûté et sa puissance impressionnante, elle divise les puristes tout en séduisant une nouvelle génération de passionnés.
+      </p>
+    </div>
+
+    <div class="image-container">
+      <img src="img/g80.jpeg" alt="BMW M3 G80">
+    </div>
+
+    <div class="section">
+      <h2>Design et Controverses</h2>
+      <p>
+        L’un des aspects les plus marquants de la G80 est sa calandre monumentale, symbole d’une nouvelle identité visuelle chez BMW.
+        Bien que critiquée à sa sortie, cette signature esthétique est aujourd’hui acceptée comme un élément fort du design moderne de la marque.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Performances et Technologie</h2>
+      <p>
+        Sous le capot, la M3 G80 embarque un six cylindres en ligne 3.0 biturbo développant jusqu’à 510 ch dans sa version Competition.
+        Grâce à la transmission intégrale M xDrive (une première sur une M3) et à la boîte automatique ZF 8 rapports, elle atteint 100 km/h en seulement 3,9 secondes.
+      </p>
+    </div>
+
+    <div class="image-container">
+      <img src="img/comp.jpeg" alt="BMW M3 G80 Competition">
+    </div>
+
+    <div class="section">
+      <h2>Évolution et Versions Spéciales</h2>
+      <p>
+        Depuis son lancement, la G80 a connu plusieurs déclinaisons notables : M3 Competition xDrive, M3 Touring, et récemment la M3 CS.
+        Ces évolutions renforcent le caractère sportif tout en conservant un niveau de confort et de technologie impressionnant.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Conclusion</h2>
+      <p>
+        L’évolution de la M3 G80 illustre parfaitement la capacité de BMW à innover sans renier l’ADN Motorsport.
+        Entre puissance, technologie et design affirmé, la M3 G80 s’impose comme une digne héritière d’une lignée légendaire.
+      </p>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 — Un passionné de BMW M3
+  </footer>
+
+</body>
+</html>

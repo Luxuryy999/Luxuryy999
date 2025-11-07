@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Garage JDM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  background: linear-gradient(270deg, #000000, #111111, #493304, #000000);
+  background-size: 800% 800%;
+  animation: gradientShift 20s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+header {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 40px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: glow 2.5s ease-in-out infinite alternate, fadeInDown 1s ease;
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(5px);
+  z-index: 10;
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow {
+  from { text-shadow: 0 0 15px #ffffff; }
+  to { text-shadow: 0 0 15px #ffffff; }
+}
+nav.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(5px);
+  position: sticky;
+  top: 80px;
+  z-index: 10;
+  animation: fadeIn 1.2s ease 0.3s backwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-img {
+  height: 50px;
+  width: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.logo-img:hover { transform: scale(1.1); }
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffae00;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+nav.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+nav.navbar a {
+  color: #ffae00;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+nav.navbar a:hover { color: #fff; }
+.carousel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+  animation: fadeInUp 1s ease 0.5s backwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  will-change: transform;
+}
+.car-card {
+  flex: 0 0 70%;
+  height: 55vh;
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  box-shadow: 0 0 20px rgba(255,255,255,0.05);
+  background: #111;
+}
+.car-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1s ease;
+}
+.car-card:hover img { transform: scale(1.06); }
+.car-info {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  background: rgba(0,0,0,0.6);
+  padding: 10px;
+  border-radius: 10px 10px 0 0;
+  text-align: center;
+  font-weight: 700;
+  backdrop-filter: blur(5px);
+  color: #fff;
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 60px;
+  color: #ffae00;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s;
+  z-index: 5;
+  padding: 8px;
+}
+.arrow:hover { transform: translateY(-50%) scale(1.15); }
+#prev { left: 20px; }
+#next { right: 20px; }
+#localisation-section { background: #111; padding: 60px 20px 40px 20px; animation: fadeIn 1s ease 1.3s backwards; }
+.localisation-card { max-width: 900px; margin: 0 auto 40px; background: rgba(0,0,0,0.6); padding: 30px; border-radius: 15px; text-align: center; backdrop-filter: blur(5px); }
+.localisation-card h2 { color: #ffae00; font-size: 32px; margin-bottom: 15px; }
+.localisation-card p { font-size: 18px; color: #fff; }
+.map-container { max-width: 1200px; margin: 0 auto; height: 700px; overflow: hidden; border-radius: 12px; }
+.map-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.services { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+.service-card { 
+  background: rgba(0,0,0,0.6); 
+  padding: 30px 20px; 
+  border-radius: 15px; 
+  text-align: center; 
+  width: 250px; 
+  transition: transform 0.4s, box-shadow 0.4s; 
+  backdrop-filter: blur(5px);
+  animation: fadeInScale 0.8s ease backwards;
+}
+.service-card:nth-child(1) { animation-delay: 0.7s; }
+.service-card:nth-child(2) { animation-delay: 0.9s; }
+.service-card:nth-child(3) { animation-delay: 1.1s; }
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+.service-card:hover { transform: scale(1.05); box-shadow: 0 0 25px #ffae00; }
+.service-card h3 { color: #ffae00; margin-bottom: 15px; }
+.testimonials-section { background: #000; padding: 60px 20px 80px 20px; overflow: hidden; min-height: 500px; position: relative; animation: fadeIn 1s ease 1.5s backwards; }
+.notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, rgba(255,174,0,0.95), rgba(255,140,0,0.95));
+  padding: 20px 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(255,174,0,0.4);
+  z-index: 1000;
+  max-width: 350px;
+  animation: slideInRight 0.8s ease 2s backwards;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(400px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.notification-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.notification-close {
+  background: rgba(0,0,0,0.3);
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: 700;
+}
+.notification-close:hover {
+  background: rgba(0,0,0,0.5);
+  transform: rotate(90deg);
+}
+.notification-content {
+  color: #000;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.notification-content strong {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.notification.hidden {
+  display: none;
+}
+.testimonials-title { text-align: center; font-size: 36px; font-weight: 700; color: #ffae00; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; position: relative; z-index: 2; }
+.testimonials-wrapper { display: flex; gap: 40px; justify-content: center; max-width: 1400px; margin: 0 auto; position: relative; }
+.testimonials-column { flex: 1; max-width: 500px; overflow: hidden; position: relative; height: 400px; }
+.testimonials-container-left { display: flex; flex-direction: column; gap: 30px; animation: scrollTestimonialsLeft 35s linear infinite; }
+.testimonials-container-right { display: flex; flex-direction: column; gap: 30px; animation: scrollTestimonialsRight 40s linear infinite; }
+@keyframes scrollTestimonialsLeft { 
+  0% { transform: translateY(0); } 
+  100% { transform: translateY(-50%); } 
+}
+@keyframes scrollTestimonialsRight { 
+  0% { transform: translateY(-50%); } 
+  100% { transform: translateY(0); } 
+}
+.testimonial { 
+  background: linear-gradient(135deg, rgba(255,174,0,0.15), rgba(0,0,0,0.8)); 
+  padding: 25px 30px; 
+  border-radius: 20px; 
+  text-align: center; 
+  backdrop-filter: blur(10px); 
+  border: 1px solid rgba(255,174,0,0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+}
+.testimonial:hover {
+  transform: scale(1.02);
+  border-color: rgba(255,174,0,0.6);
+  box-shadow: 0 12px 40px rgba(255,174,0,0.2);
+}
+.testimonial p { font-size: 16px; line-height: 1.6; font-style: italic; color: #f0f0f0; }
+.testimonial span { display: block; margin-top: 12px; color: #ffae00; font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+footer { text-align: center; padding: 20px; color: #888; font-size: 14px; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
+@media (max-width: 768px) {
+  .car-card { flex: 0 0 85%; height: 50vh; }
+  .arrow { font-size: 45px; }
+  header { font-size: 28px; }
+  nav.navbar ul { gap: 15px; }
+  .services { gap: 20px; }
+  .map-container { height: 400px; }
+  .testimonials-section { min-height: 400px; padding: 60px 20px; }
+  .testimonials-wrapper { flex-direction: column; gap: 30px; }
+  .testimonials-column { max-width: 100%; height: 300px; }
+  .testimonials-title { font-size: 28px; margin-bottom: 30px; }
+  .testimonial { padding: 20px 25px; }
+  .notification {
+    right: 15px;
+    bottom: 15px;
+    max-width: calc(100% - 30px);
+    padding: 15px 20px;
+  }
+  .notification-title { font-size: 16px; }
+  .notification-content { font-size: 14px; }
+  .logo-img { height: 35px; }
+  .logo-text { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<header>Garage JDM</header>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="img/JDM.png" alt="Logo Garage JDM" class="logo-img" onclick="window.location.href='index1.html'">
+    <span class="logo-text">Garage JDM</span>
+  </div>
+  <ul>
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#localisation-section">Localisation</a></li>
+    <li><a href="#avis-clients">Avis Clients</a></li>
+  </ul>
+</nav>
+
+<div id="accueil" class="carousel-container">
+  <div id="prev" class="arrow" aria-label="Précédent">&#10094;</div>
+  <div class="carousel-track" role="list">
+    <div class="car-card car-gtr" role="listitem" onclick="window.location.href='index2.html'">
+      <img src="img/gtr35.jpg" alt="Nissan GT-R35">
+      <div class="car-info">Nissan GT-R35</div>
+    </div>
+    <div class="car-card car-supra" role="listitem" onclick="window.location.href='supra.html'">
+      <img src="img/supra.jpg" alt="Toyota Supra MK4">
+      <div class="car-info">Toyota Supra MK4</div>
+    </div>
+    <div class="car-card car-mazda" role="listitem" onclick="window.location.href='mazda.html'">
+      <img src="img/rx7.jpg" alt="Mazda RX-7">
+      <div class="car-info">Mazda RX-7</div>
+    </div>
+    <div class="car-card car-bmw" role="listitem" onclick="window.location.href='M3.html'">
+      <img src="img/m3.jpg" alt="BMW M3 G80">
+      <div class="car-info">BMW M3 G80</div>
+    </div>
+    <div class="car-card car-golf" role="listitem" onclick="window.location.href='Golf.html'">
+      <img src="img/golf7r.jpg" alt="Golf 7R">
+      <div class="car-info">Golf 7R</div>
+    </div>
+    <div class="car-card car-ttrs" role="listitem" onclick="window.location.href='TTRS.html'">
+      <img src="img/ttrs.jpg" alt="Audi TTRS">
+      <div class="car-info">Audi TTRS</div>
+    </div>
+  </div>
+  <div id="next" class="arrow" aria-label="Suivant">&#10095;</div>
+</div>
+
+<section class="services" id="services">
+  <div class="service-card">
+    <h3>Tuning</h3>
+    <p>Amélioration performance et esthétique de votre véhicule JDM.</p>
+  </div>
+  <div class="service-card">
+    <h3>Restauration</h3>
+    <p>Redonne vie aux voitures classiques japonaises avec soin.</p>
+  </div>
+  <div class="service-card">
+    <h3>Import JDM</h3>
+    <p>Accompagnement complet pour l'importation de véhicules.</p>
+  </div>
+</section>
+
+<section id="localisation-section">
+  <div class="localisation-card">
+    <h2>Où se situe Garage JDM ?</h2>
+    <p>Voici la carte montrant nos zones d'intervention en France.</p>
+  </div>
+  <div class="map-container" style="height:955px;">
+    <img src="img/situe.jpeg" alt="Carte France Garage JDM">
+  </div>
+</section>
+
+<section class="testimonials-section" id="avis-clients">
+  <h2 class="testimonials-title">Avis Clients</h2>
+  <div class="testimonials-wrapper">
+    <div class="testimonials-column">
+      <div class="testimonials-container-left">
+        <div class="testimonial"><p>"Ma Supra MK4 est magnifique après le tuning."</p><span>- Marie</span></div>
+        <div class="testimonial"><p>"Rapide et efficace, je recommande vivement."</p><span>- Julien</span></div>
+        <div class="testimonial"><p>"Très professionnel et passionné par les JDM."</p><span>- Thomas</span></div>
+        <div class="testimonial"><p>"Importation sans souci, service parfait."</p><span>- Laura</span></div>
+        <div class="testimonial"><p>"Toujours satisfait des prestations."</p><span>- Kevin</span></div>
+        <div class="testimonial"><p>"Équipe accueillante et compétente."</p><span>- Sophie</span></div>
+        <div class="testimonial"><p>"GT-R parfaitement réglée, un vrai bonheur."</p><span>- Maxime</span></div>
+        <div class="testimonial"><p>"Excellent suivi client du début à la fin."</p><span>- Clara</span></div>
+        <div class="testimonial"><p>"Super ambiance et conseils d'experts."</p><span>- Nicolas</span></div>
+        <div class="testimonial"><p>"Garage JDM, qualité au top absolument !"</p><span>- Emma</span></div>
+        <div class="testimonial"><p>"Ma RX-7 ronronne comme un chat."</p><span>- Alexandre</span></div>
+        <div class="testimonial"><p>"Import de ma Skyline en toute confiance."</p><span>- Mathieu</span></div>
+        <div class="testimonial"><p>"Travail soigné et finitions parfaites."</p><span>- Camille</span></div>
+        <div class="testimonial"><p>"Les vrais passionnés de JDM sont ici."</p><span>- Lucas</span></div>
+        
+        <div class="testimonial"><p>"Ma Supra MK4 est magnifique après le tuning."</p><span>- Marie</span></div>
+        <div class="testimonial"><p>"Rapide et efficace, je recommande vivement."</p><span>- Julien</span></div>
+        <div class="testimonial"><p>"Très professionnel et passionné par les JDM."</p><span>- Thomas</span></div>
+        <div class="testimonial"><p>"Importation sans souci, service parfait."</p><span>- Laura</span></div>
+        <div class="testimonial"><p>"Toujours satisfait des prestations."</p><span>- Kevin</span></div>
+        <div class="testimonial"><p>"Équipe accueillante et compétente."</p><span>- Sophie</span></div>
+        <div class="testimonial"><p>"GT-R parfaitement réglée, un vrai bonheur."</p><span>- Maxime</span></div>
+        <div class="testimonial"><p>"Excellent suivi client du début à la fin."</p><span>- Clara</span></div>
+        <div class="testimonial"><p>"Super ambiance et conseils d'experts."</p><span>- Nicolas</span></div>
+        <div class="testimonial"><p>"Garage JDM, qualité au top absolument !"</p><span>- Emma</span></div>
+        <div class="testimonial"><p>"Ma RX-7 ronronne comme un chat."</p><span>- Alexandre</span></div>
+        <div class="testimonial"><p>"Import de ma Skyline en toute confiance."</p><span>- Mathieu</span></div>
+        <div class="testimonial"><p>"Travail soigné et finitions parfaites."</p><span>- Camille</span></div>
+        <div class="testimonial"><p>"Les vrais passionnés de JDM sont ici."</p><span>- Lucas</span></div>
+      </div>
+    </div>
+    
+    <div class="testimonials-column">
+      <div class="testimonials-container-right">
+        <div class="testimonial"><p>"Voitures restaurées avec soin et passion."</p><span>- Antoine</span></div>
+        <div class="testimonial"><p>"Tuning incroyable, résultat au-delà de mes attentes !"</p><span>- Léa</span></div>
+        <div class="testimonial"><p>"Service client irréprochable, à l'écoute."</p><span>- Hugo</span></div>
+        <div class="testimonial"><p>"Je recommande vivement ce garage !"</p><span>- Clara</span></div>
+        <div class="testimonial"><p>"Ma 350Z n'a jamais été aussi belle."</p><span>- David</span></div>
+        <div class="testimonial"><p>"Préparation moteur impeccable."</p><span>- Sarah</span></div>
+        <div class="testimonial"><p>"Import Japon facilité, merci à vous."</p><span>- Pierre</span></div>
+        <div class="testimonial"><p>"Garage de confiance, je reviens toujours."</p><span>- Anaïs</span></div>
+        <div class="testimonial"><p>"Ma M3 G80 est une vraie bête maintenant."</p><span>- Raphaël</span></div>
+        <div class="testimonial"><p>"Conseils avisés et travail de qualité."</p><span>- Julie</span></div>
+        <div class="testimonial"><p>"Mon Evo IX est transformée, merci !"</p><span>- Benjamin</span></div>
+        <div class="testimonial"><p>"Équipe sympathique et professionnelle."</p><span>- Océane</span></div>
+        <div class="testimonial"><p>"Le meilleur garage JDM de la région."</p><span>- Fabien</span></div>
+        <div class="testimonial"><p>"Restauration de ma Silvia S15 parfaite."</p><span>- Chloé</span></div>
+        
+        <div class="testimonial"><p>"Voitures restaurées avec soin et passion."</p><span>- Antoine</span></div>
+        <div class="testimonial"><p>"Tuning incroyable, résultat au-delà de mes attentes !"</p><span>- Léa</span></div>
+        <div class="testimonial"><p>"Service client irréprochable, à l'écoute."</p><span>- Hugo</span></div>
+        <div class="testimonial"><p>"Je recommande vivement ce garage !"</p><span>- Clara</span></div>
+        <div class="testimonial"><p>"Ma 350Z n'a jamais été aussi belle."</p><span>- David</span></div>
+        <div class="testimonial"><p>"Préparation moteur impeccable."</p><span>- Sarah</span></div>
+        <div class="testimonial"><p>"Import Japon facilité, merci à vous."</p><span>- Pierre</span></div>
+        <div class="testimonial"><p>"Garage de confiance, je reviens toujours."</p><span>- Anaïs</span></div>
+        <div class="testimonial"><p>"Ma M3 G80 est une vraie bête maintenant."</p><span>- Raphaël</span></div>
+        <div class="testimonial"><p>"Conseils avisés et travail de qualité."</p><span>- Julie</span></div>
+        <div class="testimonial"><p>"Mon Evo IX est transformée, merci !"</p><span>- Benjamin</span></div>
+        <div class="testimonial"><p>"Équipe sympathique et professionnelle."</p><span>- Océane</span></div>
+        <div class="testimonial"><p>"Le meilleur garage JDM de la région."</p><span>- Fabien</span></div>
+        <div class="testimonial"><p>"Restauration de ma Silvia S15 parfaite."</p><span>- Chloé</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>© 2025 Garage JDM | contact@garagejdm.fr | +33 6 12 34 56 78</p>
+</footer>
+
+<div class="notification" id="notification">
+  <div class="notification-header">
+    <span class="notification-title">🎉 Offre Spéciale</span>
+    <button class="notification-close" onclick="closeNotification()">×</button>
+  </div>
+  <div class="notification-content">
+    Profitez de <strong>-20% sur tous nos services</strong> du 15 au 30 novembre 2025 ! 🚗✨
+  </div>
+</div>
+
+<script>
+function closeNotification() {
+  document.getElementById('notification').classList.add('hidden');
+}
+
+const track = document.querySelector('.carousel-track');
+const originalCards = Array.from(track.querySelectorAll('.car-card'));
+const gap = 20;
+const firstClone = originalCards[0].cloneNode(true);
+const lastClone = originalCards[originalCards.length - 1].cloneNode(true);
+firstClone.dataset.clone = 'first';
+lastClone.dataset.clone = 'last';
+track.appendChild(firstClone);
+track.insertBefore(lastClone, track.firstChild);
+let cards = Array.from(track.querySelectorAll('.car-card'));
+let cardWidth = 0;
+let currentIndex = 1;
+function setSizes() {
+  cardWidth = cards[0].offsetWidth + gap;
+  track.style.transition = 'none';
+  track.style.transform = `translateX(${-cardWidth * currentIndex}px)`;
+  requestAnimationFrame(()=>{});
+}
+window.addEventListener('load', () => {
+  cards = Array.from(track.querySelectorAll('.car-card'));
+  setSizes();
+});
+window.addEventListener('resize', () => {
+  setSizes();
+});
+function moveTo(index) {
+  currentIndex = index;
+  track.style.transition = 'transform 0.6s ease';
+  track.style.transform = `translateX(${-cardWidth * currentIndex}px)`;
+}
+function moveNext() {
+  if (currentIndex >= cards.length - 1) return;
+  moveTo(currentIndex + 1);
+}
+function movePrev() {
+  if (currentIndex <= 0) return;
+  moveTo(currentIndex - 1);
+}
+track.addEventListener('transitionend', () => {
+  cards = Array.from(track.querySelectorAll('.car-card'));
+  if (cards[currentIndex].dataset.clone === 'first') {
+    track.style.transition = 'none';
+    currentIndex = 1;
+    track.style.transform = `translateX(${-cardWidth * currentIndex}px)`;
+  } else if (cards[currentIndex].dataset.clone === 'last') {
+    track.style.transition = 'none';
+    currentIndex = cards.length - 2;
+    track.style.transform = `translateX(${-cardWidth * currentIndex}px)`;
+  }
+});
+document.getElementById('next').addEventListener('click', () => {
+  moveNext();
+});
+document.getElementById('prev').addEventListener('click', () => {
+  movePrev();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mazda RX-7 — Documentation</title>
+  <meta name="description" content="Documentation complète sur la Mazda RX-7 : histoire, moteur, design, versions et performances.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --accent: #ffae00;
+      --text: #fff;
+      --muted: #aaa;
+      --radius: 12px;
+      --nav-height: 70px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: var(--accent); transition: color 0.3s; }
+    a:hover { color: #fff; }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(10,10,10,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    header .logo { font-weight: 700; font-size: 1.5rem; color: var(--accent); }
+
+    nav ul { list-style: none; display: flex; gap: 25px; }
+    nav ul li a { font-weight: 600; }
+
+    .hero {
+      position: relative;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin-top: var(--nav-height);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(40%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: var(--text);
+    }
+
+    .hero-content h1 { font-size: 3rem; margin-bottom: 15px; }
+    .hero-content p { font-size: 1.2rem; color: var(--muted); max-width: 700px; }
+
+    section { padding: 80px 20px; max-width: 1000px; margin: auto; }
+    section h2 { color: var(--accent); margin-bottom: 20px; font-size: 2rem; text-align: center; }
+    section p, section ul { margin-bottom: 15px; text-align: justify; }
+
+    .video-container { display: flex; justify-content: center; margin: 40px 0; }
+    video { max-width: 100%; border-radius: var(--radius); box-shadow: 0 0 20px rgba(255,174,0,0.5); }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(10,10,10,0.9);
+      color: var(--muted);
+      border-top: 1px solid rgba(255,174,0,0.2);
+    }
+
+    @media (max-width:768px){
+      .hero-content h1 { font-size: 2rem; }
+      .hero-content p { font-size: 1rem; }
+      nav ul { gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Mazda RX-7</div>
+    <nav>
+      <ul>
+        <li><a href="mazda.html">Accueil</a></li>
+        <li><a href="#history">Histoire</a></li>
+        <li><a href="#engine">Moteur</a></li>
+        <li><a href="#design">Design</a></li>
+        <li><a href="#versions">Versions</a></li>
+        <li><a href="#video">Vidéo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="img/rx7m.jpeg" alt="Mazda RX-7" class="hero-bg">
+    <div class="hero-content">
+      <h1>Mazda RX-7</h1>
+      <p>Découvrez l’histoire et la légende de la Mazda RX-7, symbole du moteur rotatif et de la passion automobile japonaise.</p>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2>Histoire</h2>
+    <p>La Mazda RX-7 est une voiture de sport japonaise produite par Mazda de 1978 à 2002. Elle est célèbre pour son moteur rotatif Wankel, sa maniabilité exceptionnelle et son design innovant. La RX-7 a marqué plusieurs générations de passionnés grâce à ses performances et son style unique.</p>
+  </section>
+
+  <section id="engine">
+    <h2>Moteur et performances</h2>
+    <p>La RX-7 est équipée d’un moteur rotatif Wankel qui offre un haut régime et une puissance surprenante pour son poids. Selon la génération, la puissance varie entre 100 et 276 chevaux. La voiture est reconnue pour son équilibre parfait et son plaisir de conduite inégalé.</p>
+    <p>La suspension et la répartition du poids de la RX-7 contribuent à une tenue de route exceptionnelle, idéale pour la conduite sportive sur route et sur circuit.</p>
+  </section>
+
+  <section id="design">
+    <h2>Design</h2>
+    <p>La RX-7 présente un design élégant et aérodynamique, avec des lignes fluides et un profil bas. Les phares rétractables et les courbes sculptées caractérisent son style intemporel. L’intérieur est orienté vers le conducteur, avec des commandes accessibles et un cockpit sportif.</p>
+  </section>
+
+  <section id="versions">
+    <h2>Versions</h2>
+    <p>La RX-7 a connu trois générations principales :</p>
+    <ul>
+      <li>SA/FB (1978-1985) : Première génération, compacte et légère.</li>
+      <li>FC (1986-1992) : Deuxième génération, avec suspension améliorée et moteur turbo sur certaines versions.</li>
+      <li>FD (1992-2002) : Troisième génération, la plus emblématique, légère et ultra performante avec moteur rotatif turbo.</li>
+    </ul>
+  </section>
+
+  <section id="video">
+    <h2>Vidéo</h2>
+    <div class="video-container">
+      <video controls>
+        <source src="video/videorx7.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo.
+      </video>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Mazda RX-7 Project — Créé avec passion. | contact@mazdarx7.fr
+  </footer>
+</body>
+</html>

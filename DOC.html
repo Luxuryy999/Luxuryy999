@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation Nissan GT‑R R35 — GTR35</title>
+  <meta name="description" content="Documentation technique et présentation professionnelle de la Nissan GT‑R R35 — histoire, spécifications, galerie, ressources et guides d'entretien.">
+  <meta name="author" content="Votre Nom / GTR35">
+  <link rel="icon" href="img/GTR.jpeg">
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --card:#0f1720;
+      --muted:#9aa4ad;
+      --accent:#ffae00;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1100px;
+      --nav-height:72px;
+      color-scheme: dark;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#060606 0%, #0a0f12 100%);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+
+    
+    .navbar{position:fixed;inset:0 0 auto 0;height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;padding:10px 28px;background:linear-gradient(180deg, rgba(8,8,8,0.6), rgba(8,8,8,0.35));backdrop-filter:blur(8px);z-index:40;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{height:48px;width:auto;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,0.6)}
+    .brand{font-weight:800;letter-spacing:0.6px}
+
+    nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;align-items:center}
+    nav a{font-weight:600;padding:8px 10px;border-radius:8px;transition:all .18s}
+    nav a:hover{color:#111;background:var(--accent)}
+
+    .cta{background:linear-gradient(90deg,#ffae00,#ffd388);color:#111;padding:10px 14px;border-radius:12px;font-weight:700}
+
+    
+    .menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:10px}
+
+    
+    .wrap{max-width:var(--max-width);margin:calc(var(--nav-height) + 28px) auto;padding:28px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);box-shadow:0 10px 40px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0 0 12px 0;font-size:34px}
+    p.lead{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+    .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .spec{background:var(--glass);padding:12px;border-radius:10px}
+    .spec b{display:block}
+
+    
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer}
+
+    
+    section{margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03);font-size:14px}
+    th{color:var(--muted);font-weight:700}
+
+    
+    footer{margin-top:36px;padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
+
+   
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      .menu-toggle{display:inline-block}
+    }
+    @media (max-width:580px){
+      .gallery img{height:120px}
+      h1{font-size:26px}
+    }
+
+    
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);z-index:60}
+    .modal.is-open{display:flex}
+    .modal img{max-width:92%;max-height:84%;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,0.8)}
+    .close-btn{position:absolute;top:20px;right:20px;background:transparent;border:2px solid rgba(255,255,255,0.08);padding:8px;border-radius:10px}
+
+    
+    .muted{color:var(--muted)}
+    .hstack{display:flex;gap:12px;align-items:center}
+    .badge{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-weight:700}
+  </style>
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <div class="logo" aria-hidden>
+      <img src="img/GTR.jpeg" alt="Nissan GT-R R35">
+      <div>
+        <div class="brand">GTR35</div>
+        <div class="muted" style="font-size:12px">Documentation & ressources</div>
+      </div>
+    </div>
+
+    <nav role="navigation" aria-label="Menu principal">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+      <ul>
+        <li><a href="#documentation">Documentation</a></li>
+        <li><a href="#specs">Spécifications</a></li>
+        <li><a href="#gallery">Galerie</a></li>
+        <li><a href="#ressources">Ressources</a></li>
+        <li><a class="cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Nissan GT‑R R35 — Dossier complet</h1>
+        <p class="lead">Bienvenue — voici une documentation structurée, technique et professionnelle pour votre GT‑R R35. Informations techniques, histoire, guides d'entretien, galerie et ressources prêtes à personnaliser.</p>
+
+        <div class="hstack" style="margin-bottom:12px">
+          <div class="badge">Modèle : R35</div>
+          <div class="muted">Années de production : 2007–2024*</div>
+        </div>
+
+        <div class="specs" aria-hidden>
+          <div class="spec"><b>Moteur</b><span class="muted">V6 twin-turbo VR38DETT</span></div>
+          <div class="spec"><b>Puissance</b><span class="muted">574–600+ ch (selon spéc.)</span></div>
+          <div class="spec"><b>Transmission</b><span class="muted">Boîte à double embrayage 6‑vitesses, 4WD</span></div>
+          <div class="spec"><b>0‑100 km/h</b><span class="muted">~2.7–3.5 s (selon préparation)</span></div>
+        </div>
+
+        
+
+        <div style="margin-top:18px">
+          <a class="cta" href="#documentation">Ouvrir la documentation</a>
+        </div>
+      </div>
+
+      <aside class="card" aria-labelledby="gallery">
+        <h3 id="gallery">Galerie rapide</h3>
+        <div class="gallery">
+          <img src="img/avant.jpeg" alt="Nissan GT-R R35 avant" loading="lazy">
+          <img src="img/profil.jpeg" alt="Nissan GT-R R35 profil" loading="lazy">
+          <img src="img/arriere.jpeg" alt="Nissan GT-R R35 arrière" loading="lazy">
+        </div>
+        <p class="muted" style="margin-top:10px;font-size:13px">Cliquez sur une image pour l'agrandir.</p>
+      </aside>
+    </section>
+
+    <section id="documentation">
+      <h2>Documentation</h2>
+      <div class="card">
+        <h3>Guide rapide</h3>
+        <p class="muted">Cette section contient : historique, spécifications complètes, schémas d'entretien, liste des pièces courantes, procédures d'entretien et liens utiles.</p>
+
+        <h4 style="margin-top:14px">Structure recommandée</h4>
+        <ol class="muted">
+          <li>Introduction & historique</li>
+          <li>Spécifications techniques détaillées</li>
+          <li>Procédures d'entretien (vidange, filtres, distribution...)</li>
+          <li>Guides de modification & tuning</li>
+          <li>Listes de pièces avec références</li>
+          <li>Ressources externes et contacts</li>
+        </ol>
+
+        <h4 style="margin-top:12px">Exemple : Spécifications détaillées</h4>
+        <table aria-label="Spécifications techniques">
+          <thead>
+            <tr><th>Élément</th><th>Détail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Moteur</td><td>V6 3.8 L VR38DETT, double turbo</td></tr>
+            <tr><td>Alésage x Course</td><td>95.5 mm × 86.0 mm</td></tr>
+            <tr><td>Puissance</td><td>570–600 ch (selon version)</td></tr>
+            <tr><td>Couple</td><td>630–652 Nm</td></tr>
+            <tr><td>Transmission</td><td>Boîte séquentielle à double embrayage, 4 roues motrices</td></tr>
+            <tr><td>Poids</td><td>~1740 kg (selon équipement)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="specs">
+  <h2>Spécifications complètes</h2>
+  <div class="card">
+    <div class="specs">
+      <div class="spec"><b>Moteur</b><span class="muted">V6 3.8 L VR38DETT, double turbo</span></div>
+      <div class="spec"><b>Puissance</b><span class="muted">570–600 ch selon version</span></div>
+      <div class="spec"><b>Couple</b><span class="muted">630–652 Nm</span></div>
+      <div class="spec"><b>Transmission</b><span class="muted">Boîte double embrayage 6 vitesses, ATTESA E-TS 4WD</span></div>
+      <div class="spec"><b>0‑100 km/h</b><span class="muted">~2.7–3.5 s</span></div>
+      <div class="spec"><b>Suspension</b><span class="muted">Multibras avant & arrière</span></div>
+      <div class="spec"><b>Freins</b><span class="muted">Disques ventilés, étriers Brembo</span></div>
+      <div class="spec"><b>Poids</b><span class="muted">~1740 kg selon équipement</span></div>
+      <div class="spec"><b>Châssis</b><span class="muted">Monocoque renforcée, structure haute rigidité</span></div>
+      <div class="spec"><b>Vitesse max</b><span class="muted">~315 km/h</span></div>
+    </div>
+  </div>
+</section>
+
+
+    <section id="ressources">
+      <h2>Ressources & liens utiles</h2>
+      <div class="card">
+        <ul class="muted">
+          <li>Manuels d'atelier officiels (à rechercher selon année et N° de châssis)</li>
+          <li>Forums spécialisés GT‑R, clubs et groupes locaux</li>
+          <li>Fournisseurs pièces performance : turbos, ECU, suspensions</li>
+          <li>Vidéos tutorielles pour interventions basiques</li>
+        </ul>
+        <p class="muted">Astuce : conservez toujours les numéros de série et le carnet d'entretien scanné dans un dossier sécurisé.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact / Personnalisation</h2>
+      <div class="card">
+        <p class="muted">Vous avez une GT-R ou un projet de restauration ?
+          <br>
+Contactez-moi pour échanger conseils, astuces, ou simplement partager notre passion de la R35.
+<br>
+📧 Email : contact@gtr35passion.fr
+<br>
+📍 Basé à : Saint-Quentin, France
+<br>
+🏎️ Services : conseils d’entretien, aide à la reprogrammation ECU, sourcing de pièces rares.</p>
+        <p class="muted"></p>
+      </div>
+    </section>
+
+    <footer>
+      © GTR35 — Fan de voiture.
+    </footer>
+  </main>
+
+  
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="close-btn" id="closeModal" aria-label="Fermer">✕</button>
+    <img src="" alt="" id="lightboxImg">
+  </div>
+
+  <script>
+    
+    const toggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    toggle?.addEventListener('click', ()=>{
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      if(navUl.style.display === 'flex') navUl.style.display = 'none'; else navUl.style.display = 'flex';
+      navUl.style.flexDirection = 'column';
+      navUl.style.position = 'absolute';
+      navUl.style.right = '20px';
+      navUl.style.top = '72px';
+      navUl.style.background = 'linear-gradient(180deg, rgba(10,10,10,0.95), rgba(8,8,8,0.9))';
+      navUl.style.padding = '14px';
+      navUl.style.borderRadius = '12px';
+      navUl.style.gap = '12px';
+      navUl.style.minWidth = '200px';
+    });
+
+    
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    
+    const galleryImgs = document.querySelectorAll('.gallery img');
+    const modal = document.getElementById('lightbox');
+    const modalImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('closeModal');
+    galleryImgs.forEach(img=>{
+      img.addEventListener('click', ()=>{
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden','false');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || 'Image agrandie';
+      });
+    });
+    function closeModal(){ modal.classList.remove('is-open'); modal.setAttribute('aria-hidden','true'); modalImg.src=''; }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>

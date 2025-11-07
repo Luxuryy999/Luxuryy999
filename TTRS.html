@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Audi TT RS – Performance & Élégance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez l'Audi TT RS : une icône de performance allemande au design intemporel.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --audi-red: #bb0a30;
+      --audi-gold: #b5a46d;
+      --audi-silver: #c0c0c0;
+      --bg-dark: #0a0a0a;
+      --bg-darker: #050505;
+      --bg-card: #141414;
+      --text-primary: #f5f5f5;
+      --text-muted: #b8b8b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(181, 164, 109, 0.1);
+    }
+
+    header.scrolled {
+      background: rgba(10, 10, 10, 0.98);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      border-bottom: 1px solid rgba(181, 164, 109, 0.3);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: translateX(5px);
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+      filter: drop-shadow(0 0 10px rgba(181, 164, 109, 0.3));
+      transition: filter 0.3s ease;
+    }
+
+    .logo:hover img {
+      filter: drop-shadow(0 0 20px rgba(181, 164, 109, 0.6));
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--audi-gold);
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(181, 164, 109, 0.4);
+    }
+
+    nav {
+      display: flex;
+      gap: 45px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      padding: 8px 0;
+      transition: all 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--audi-gold), var(--audi-red));
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--audi-gold);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero-video {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-video video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      filter: brightness(50%);
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.7) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      animation: fadeInUp 1.5s ease-out;
+      max-width: 900px;
+      padding: 0 40px;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 12px 30px;
+      background: rgba(181, 164, 109, 0.1);
+      border: 2px solid var(--audi-gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--audi-gold);
+      margin-bottom: 30px;
+      box-shadow: 0 0 30px rgba(181, 164, 109, 0.2);
+    }
+
+    .hero-content h2 {
+      font-size: 5rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff, var(--audi-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-15px); }
+      60% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 30px;
+      height: 50px;
+      border: 2px solid var(--audi-gold);
+      border-radius: 25px;
+      position: relative;
+    }
+
+    .scroll-indicator span::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      background: var(--audi-gold);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      animation: scrollDown 2s infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { top: 10px; opacity: 1; }
+      100% { top: 30px; opacity: 0; }
+    }
+
+    .transition-text {
+      padding: 150px 60px;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+      text-align: center;
+      position: relative;
+    }
+
+    .transition-text::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--audi-gold), transparent);
+    }
+
+    .section-label {
+      display: inline-block;
+      padding: 8px 25px;
+      background: rgba(181, 164, 109, 0.08);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--audi-gold);
+      margin-bottom: 30px;
+    }
+
+    .transition-text h3 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--audi-gold);
+      margin-bottom: 30px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .transition-text p {
+      color: var(--text-muted);
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 2;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .scroll-image {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-dark);
+    }
+
+    .scroll-image img {
+      width: 100%;
+      height: 120%;
+      object-fit: cover;
+      transform: scale(0.85);
+      transition: transform 0.1s ease-out;
+      filter: brightness(70%) contrast(1.1);
+      will-change: transform;
+    }
+
+    .carousel-section {
+      padding: 150px 60px;
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-card) 50%, var(--bg-darker) 100%);
+      position: relative;
+    }
+
+    .carousel-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(181, 164, 109, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .carousel-header {
+      text-align: center;
+      margin-bottom: 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .carousel-header h3 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--audi-gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .carousel {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1500px;
+      height: 650px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .carousel-container {
+      width: 450px;
+      height: 450px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin 30s linear infinite;
+    }
+
+    .carousel-container:hover {
+      animation-play-state: paused;
+    }
+
+    .carousel-container img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+      border: 2px solid rgba(181, 164, 109, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .carousel-container img:hover {
+      border-color: var(--audi-gold);
+      box-shadow: 0 20px 60px rgba(181, 164, 109, 0.3);
+    }
+
+    .carousel-container img:nth-child(1) { transform: rotateY(0deg) translateZ(550px); }
+    .carousel-container img:nth-child(2) { transform: rotateY(60deg) translateZ(550px); }
+    .carousel-container img:nth-child(3) { transform: rotateY(120deg) translateZ(550px); }
+    .carousel-container img:nth-child(4) { transform: rotateY(180deg) translateZ(550px); }
+    .carousel-container img:nth-child(5) { transform: rotateY(240deg) translateZ(550px); }
+    .carousel-container img:nth-child(6) { transform: rotateY(300deg) translateZ(550px); }
+
+    @keyframes spin {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .about-section {
+      padding: 150px 60px;
+      background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+      text-align: center;
+      position: relative;
+    }
+
+    .about-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--audi-gold), transparent);
+    }
+
+    .about-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .about-section h2 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--audi-gold);
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .about-section p {
+      color: var(--text-muted);
+      line-height: 2;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 30px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1000px;
+      margin: 60px auto 0;
+    }
+
+    .spec-item {
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(181, 164, 109, 0.05), rgba(20, 20, 20, 0.8));
+      border: 1px solid rgba(181, 164, 109, 0.2);
+      border-radius: 15px;
+      transition: all 0.4s ease;
+    }
+
+    .spec-item:hover {
+      transform: translateY(-10px);
+      border-color: var(--audi-gold);
+      box-shadow: 0 20px 50px rgba(181, 164, 109, 0.2);
+      background: linear-gradient(135deg, rgba(181, 164, 109, 0.1), rgba(20, 20, 20, 0.9));
+    }
+
+    .spec-value {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--audi-gold);
+      margin-bottom: 10px;
+    }
+
+    .spec-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--bg-darker);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      border-top: 1px solid rgba(181, 164, 109, 0.1);
+    }
+
+    @media (max-width: 968px) {
+      .header-content {
+        flex-direction: column;
+        padding: 20px 30px;
+        gap: 20px;
+      }
+
+      nav {
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h2 {
+        font-size: 3rem;
+        letter-spacing: 4px;
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+
+      .transition-text h3,
+      .carousel-header h3,
+      .about-section h2 {
+        font-size: 2.5rem;
+      }
+
+      .transition-text,
+      .carousel-section,
+      .about-section {
+        padding: 100px 30px;
+      }
+
+      .carousel {
+        height: 500px;
+      }
+
+      .carousel-container {
+        width: 350px;
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="header-content">
+      <a href="index1.html" class="logo">
+        <img src="img/JDM.png" alt="Logo Audi">
+        <span class="logo-text">TT RS</span>
+      </a>
+      <nav>
+        <a href="#home">Accueil</a>
+        <a href="#about">À propos</a>
+        <a href="#carousel">Galerie</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="video/TTRS1.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-label">Quattro Performance</span>
+      <h2>TT RS</h2>
+      <p>La puissance à l'état pur</p>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <section class="transition-text">
+    <span class="section-label">Excellence Allemande</span>
+    <h3>Performance & Design</h3>
+    <p>L'Audi TT RS fusionne sportivité et élégance avec une précision exceptionnelle. Découvrez
+       la perfection mécanique sous une carrosserie intemporelle. Une véritable icône moderne.</p>
+  </section>
+
+  <section class="scroll-image">
+    <img src="img/1.jpeg" alt="Audi TT RS" id="zoomImg">
+  </section>
+
+  <section id="carousel" class="carousel-section">
+    <div class="carousel-header">
+      <span class="section-label">Collection</span>
+      <h3>Galerie 360°</h3>
+    </div>
+    <div class="carousel">
+      <div class="carousel-container">
+        <img src="img/2.jpeg" alt="Audi TT RS">
+        <img src="img/3.jpeg" alt="Audi TT RS">
+        <img src="img/4.jpeg" alt="Audi TT RS">
+        <img src="img/5.jpeg" alt="Audi TT RS">
+        <img src="img/6.jpeg" alt="Audi TT RS">
+        <img src="img/7.jpeg" alt="Audi TT RS">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="about-content">
+      <span class="section-label">Héritage</span>
+      <h2>L'Esprit TT RS</h2>
+      <p>L'Audi TT RS incarne l'excellence de la performance allemande. Son moteur cinq cylindres
+         turbo développe une puissance brute et un son unique. Le design extérieur allie agressivité
+         et pureté, tandis que l'intérieur respire la technologie et le raffinement.</p>
+      
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-value">400</div>
+          <div class="spec-label">Chevaux</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">3.7s</div>
+          <div class="spec-label">0-100 km/h</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">280</div>
+          <div class="spec-label">km/h Vmax</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">5-cyl</div>
+          <div class="spec-label">Turbo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Audi TT RS – Performance & Élégance
+  </footer>
+
+  <script>
+ 
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+
+    const zoomImg = document.getElementById('zoomImg');
+    const zoomSection = document.querySelector('.scroll-image');
+
+    window.addEventListener('scroll', () => {
+      const rect = zoomSection.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      if (rect.top < windowHeight && rect.bottom > 0) {
+        const progress = Math.min(Math.max((windowHeight - rect.top) / (windowHeight * 1.2), 0), 1);
+        const scale = 0.85 + progress * 0.15;
+        zoomImg.style.transform = `scale(${scale})`;
+      }
+    });
+  </script>
+
+</body>
+</html>
